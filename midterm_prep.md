@@ -220,3 +220,69 @@
 - bypass B's challenge
   - opening of second session,
   - ask B the answer of the challenge.
+
+## lect05
+
+### tcp-ip
+
+- ip spooofing example
+  - assume A, B and server are in same network
+  - assume B can eavesdrop
+  - B can impersonate A's and send SYN to server
+  - Server sends SYN/ACK to A
+    - A then sends RST to Server
+    - but if A is under DOS attack
+      - A can't listen SYN/ACK
+  - B sends ACK to Server with eavesdropped info
+
+- how to prevent iP spooofing
+  - ingress filtering is a mitigation
+    - at ISP level
+  - use signatures and CA
+    - this is too expensive
+
+### routing
+
+- ASN
+  - 16 bit number for Autonomous systems
+- Border Gateway Protocol
+  - Business relationship
+    - ISP peer connection
+      - peer connection has no revenue
+      - means less incentive
+      - cannot trust peer to deliver packets
+      - thus need for parent provider
+  - BGP is advertisement of ASN+IP address range
+    - AS A has `192.255.0.0 /16`
+      - advertise `A 192.255.0.0 /16`
+    - B listens to A's advertisement,
+      - advertise `B A 192.255.0.0 /16`
+- BGP rule
+  1. Highest local preference
+  2. Shortest AS Path/ lowest IGP cost to BGP egress(hot potato)
+  3. Lowest Router ID
+- Problem
+  - BGP has none of CIA triad
+- Common attack
+  - prefix hijacking
+  - one hop prefix hijacking
+    - only works when the false advertised route is cheaper
+      - less length
+      - or more length but use Provider route -> customer route
+  - interception = hijack + forwarding
+    - steal packet but deliver properly
+    - stealthy
+- countermeasure
+  - RPKI Resource Public Key Infrastructure
+    - binds ASN to IP address
+    - prevents hijacking
+    - cannot prevent 1 hop hijacking
+  - BGPsec
+    - AS advertises route
+      - but signs the (route+ advertisement recipient AS)
+      - attacker cannot fake being friend with an AS
+      - each advertisement contains cumulative signs by different AS involved in path
+    - prevent false path
+- implementation problem of countermeasure
+  - valid legacy BGP advertisement cannot be ignored
+  - allows attacker to pretend as valid legacy BGP
