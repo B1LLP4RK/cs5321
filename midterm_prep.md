@@ -286,3 +286,34 @@
 - implementation problem of countermeasure
   - valid legacy BGP advertisement cannot be ignored
   - allows attacker to pretend as valid legacy BGP
+
+## Lect06 DOS
+
+### SIFF Stateless Internet Flow Filtering
+
+- enables receiver to control traffic
+- path fingerprint provides authorization
+- privileged packets have priority
+  - never gets dropped by unpriviledged packet flood
+- SIFF handshake
+  - client sends EXP packet to server
+  - routes attach cumulative marks to data
+  - server sends back capability(sequence of marks)
+  - client now sends data with capability (privileged)
+- SIFF privileged data transfer
+  - client can send privileged data now by attaching capability
+  - each router in path check if mark is correct
+- problem: sender can abuse capability
+  - change router keys
+  - regularly update client on new capability
+    - only if server decides client isn't malicious
+
+- Pros
+  - lightweight at routers
+    - stateless
+  - incremental deployment possible
+  - no trust trust/authentication between ISP/routers required
+- Limitation
+  - open to denial of capability
+  - needs way to distinguish good/bad clients
+  - attacker can Learn capability and share to botnet
